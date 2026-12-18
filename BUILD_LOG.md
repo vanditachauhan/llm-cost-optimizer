@@ -1,0 +1,23 @@
+## Day 1 — 2026-12-16
+
+**Hours worked:** 0
+**Shipped today:** No project work started.
+**Learned:** No project work was done today.
+**Stuck on:** Not applicable.
+**Tomorrow:** Begin the LLM Cost Optimizer project.
+
+## Day 2 — 2026-12-17
+
+**Hours worked:** 5
+**Shipped today:** Set up the Next.js project, created the initial landing page, and started building the workload form.
+**Learned:** Practised working with Next.js, React components, and Tailwind CSS.
+**Stuck on:** Setting up the project structure and implementing the form.
+**Tomorrow:** Improve the workload form and add validation and data persistence.
+
+## Day 3 — 2026-12-18
+
+**Hours worked:** 2
+**Shipped today:** Improved the workload form to support multiple workload entries, provider and model selection, local storage persistence, and input validation. Created a local Git commit for these changes.
+**Learned:** Practised managing multiple form entries with React state, handling input validation, and saving data in local storage.
+**Stuck on:** Had some difficulty with provider and model dropdown behavior, but resolved it.
+**Tomorrow:** Start building the deterministic LLM cost calculation engine.
