@@ -1,19 +1,144 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+
+type Workload = {
+  id: number;
+  provider: string;
+  model: string;
+  monthlyRequests: string;
+  inputTokens: string;
+  outputTokens: string;
+  taskType: string;
+  quality: string;
+  cachedShare: string;
+  batchShare: string;
+};
+
+const createWorkload = (): Workload => ({
+  id: Date.now() + Math.random(),
+  provider: "",
+  model: "",
+  monthlyRequests: "",
+  inputTokens: "",
+  outputTokens: "",
+  taskType: "",
+  quality: "",
+  cachedShare: "0",
+  batchShare: "0",
+});
+
+const models = {
+  openai: ["GPT-4.1"],
+  anthropic: ["Claude Sonnet"],
+  google: ["Gemini Pro"],
+  mistral: ["Mistral Large"],
+  deepseek: ["DeepSeek Chat"],
+  groq: ["Llama"],
+};
 
 export default function WorkloadForm() {
-  const [provider, setProvider] = useState("");
-  const [model, setModel] = useState("");
+  const [workloads, setWorkloads] = useState<Workload[]>([createWorkload()]);
+  const [isLoaded, setIsLoaded] = useState(false);
+  const [error, setError] = useState("");
+  const [isValid, setIsValid] = useState(false);
 
-  const models = {
-    openai: ["GPT-4.1"],
-    anthropic: ["Claude Sonnet"],
-    google: ["Gemini Pro"],
-    mistral: ["Mistral Large"],
-    deepseek: ["DeepSeek Chat"],
-    groq: ["Llama"],
+  // Load saved data
+  useEffect(() => {
+    try {
+      const savedData = localStorage.getItem("workloadData");
+
+      if (savedData) {
+        const parsedData = JSON.parse(savedData);
+
+        if (Array.isArray(parsedData)) {
+          if (parsedData.length > 0) {
+            setWorkloads(parsedData);
+          }
+        } else if (parsedData && typeof parsedData === "object") {
+          setWorkloads([{ ...createWorkload(), ...parsedData }]);
+        }
+      }
+    } catch {
+      console.error("Could not load saved workload data.");
+    }
+
+    setIsLoaded(true);
+  }, []);
+
+  // Save data
+  useEffect(() => {
+    if (!isLoaded) return;
+
+    localStorage.setItem("workloadData", JSON.stringify(workloads));
+  }, [workloads, isLoaded]);
+
+  // Update workload fields
+  const updateWorkload = (id: number, field: keyof Workload, value: string) => {
+    setWorkloads((current) =>
+      current.map((workload) =>
+        workload.id === id ? { ...workload, [field]: value } : workload,
+      ),
+    );
+
+    setError("");
+    setIsValid(false);
   };
+
+  // Validate all workloads
+  const handleContinue = () => {
+    for (let i = 0; i < workloads.length; i++) {
+      const item = workloads[i];
+
+      if (!item.provider || !item.model || !item.taskType || !item.quality) {
+        setError(`Please complete all selections in Workload ${i + 1}.`);
+        setIsValid(false);
+        return;
+      }
+
+      if (
+        !item.monthlyRequests ||
+        !Number.isFinite(Number(item.monthlyRequests)) ||
+        Number(item.monthlyRequests) <= 0
+      ) {
+        setError(`Enter valid monthly requests in Workload ${i + 1}.`);
+        setIsValid(false);
+        return;
+      }
+
+      if (
+        item.inputTokens === "" ||
+        item.outputTokens === "" ||
+        !Number.isFinite(Number(item.inputTokens)) ||
+        !Number.isFinite(Number(item.outputTokens)) ||
+        Number(item.inputTokens) < 0 ||
+        Number(item.outputTokens) < 0
+      ) {
+        setError(`Enter valid token counts in Workload ${i + 1}.`);
+        setIsValid(false);
+        return;
+      }
+
+      if (
+        !Number.isFinite(Number(item.cachedShare)) ||
+        !Number.isFinite(Number(item.batchShare)) ||
+        Number(item.cachedShare) < 0 ||
+        Number(item.cachedShare) > 100 ||
+        Number(item.batchShare) < 0 ||
+        Number(item.batchShare) > 100
+      ) {
+        setError(`Percentages must be between 0 and 100 in Workload ${i + 1}.`);
+        setIsValid(false);
+        return;
+      }
+    }
+
+    setError("");
+    setIsValid(true);
+  };
+
+  const inputClass =
+    "w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none focus:border-cyan-400";
 
   return (
     <section id="workload-form" className="mx-auto max-w-5xl px-6 py-16">
@@ -27,117 +152,263 @@ export default function WorkloadForm() {
         </h2>
 
         <p className="mt-3 text-slate-400">
-          Enter your current AI usage to discover potential cost savings.
+          Add your AI workloads to discover potential cost savings.
         </p>
       </div>
 
-      <div className="rounded-2xl border border-slate-800 bg-slate-900 p-6 sm:p-8">
-        <h3 className="mb-6 text-xl font-semibold text-white">
-          Current model details
-        </h3>
+      {workloads.map((workload, index) => (
+        <div
+          key={workload.id}
+          className="mb-6 rounded-2xl border border-slate-800 bg-slate-900 p-6 sm:p-8"
+        >
+          <div className="mb-6 flex items-center justify-between gap-4">
+            <h3 className="text-xl font-semibold text-white">
+              Workload {index + 1}
+            </h3>
 
-        <div className="grid gap-6 sm:grid-cols-2">
-          {/* Provider */}
-          <div>
-            <label className="mb-2 block text-sm font-medium text-slate-300">
-              AI Provider
-            </label>
-            <select
-              value={provider}
-              onChange={(e) => setProvider(e.target.value)}
-            >
-              <option value="" className="bg-slate-900 text-white">
-                Select provider
-              </option>
-              <option value="openai" className="bg-slate-900 text-white">
-                OpenAI
-              </option>
-              <option value="anthropic" className="bg-slate-900 text-white">
-                Anthropic
-              </option>
-              <option value="google" className="bg-slate-900 text-white">
-                Google Gemini
-              </option>
-              <option value="mistral" className="bg-slate-900 text-white">
-                Mistral
-              </option>
-              <option value="deepseek" className="bg-slate-900 text-white">
-                DeepSeek
-              </option>
-              <option value="groq" className="bg-slate-900 text-white">
-                Groq
-              </option>
-            </select>
+            {workloads.length > 1 && (
+              <button
+                type="button"
+                onClick={() => {
+                  setWorkloads((current) =>
+                    current.filter((item) => item.id !== workload.id),
+                  );
+                  setError("");
+                  setIsValid(false);
+                }}
+                className="text-sm font-medium text-red-400 hover:text-red-300"
+              >
+                Remove
+              </button>
+            )}
           </div>
 
-          {/* Model */}
+          <div className="grid gap-6 sm:grid-cols-2">
+            {/* Provider */}
+            <div>
+              <label className="mb-2 block text-sm font-medium text-slate-300">
+                AI Provider
+              </label>
 
-          <div>
-            <label className="mb-2 block text-sm font-medium text-slate-300">
-              Current Model
-            </label>
+              <select
+                value={workload.provider}
+                onChange={(e) => {
+                  updateWorkload(workload.id, "provider", e.target.value);
+                  updateWorkload(workload.id, "model", "");
+                }}
+                className={inputClass}
+              >
+                <option value="">Select provider</option>
+                <option value="openai">OpenAI</option>
+                <option value="anthropic">Anthropic</option>
+                <option value="google">Google Gemini</option>
+                <option value="mistral">Mistral</option>
+                <option value="deepseek">DeepSeek</option>
+                <option value="groq">Groq</option>
+              </select>
+            </div>
 
-            <select
-              value={model}
-              onChange={(e) => setModel(e.target.value)}
-              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none focus:border-cyan-400"
-            >
-              <option value="" className="bg-slate-900 text-white">
-                Select model
-              </option>
+            {/* Model */}
+            <div>
+              <label className="mb-2 block text-sm font-medium text-slate-300">
+                Current Model
+              </label>
 
-              {provider &&
-                (models[provider as keyof typeof models] ?? []).map((item) => (
-                  <option
-                    key={item}
-                    value={item}
-                    className="bg-slate-900 text-white"
-                  >
-                    {item}
-                  </option>
-                ))}
-            </select>
-          </div>
+              <select
+                value={workload.model}
+                onChange={(e) =>
+                  updateWorkload(workload.id, "model", e.target.value)
+                }
+                className={inputClass}
+              >
+                <option value="">Select model</option>
 
-          {/* Monthly requests */}
-          <div>
-            <label className="mb-2 block text-sm font-medium text-slate-300">
-              Monthly Requests
-            </label>
-            <input
-              type="number"
-              min="1"
-              placeholder="e.g. 100000"
-              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none focus:border-cyan-400"
-            />
-          </div>
+                {workload.provider &&
+                  models[workload.provider as keyof typeof models].map(
+                    (item) => (
+                      <option key={item} value={item}>
+                        {item}
+                      </option>
+                    ),
+                  )}
+              </select>
+            </div>
 
-          {/* Input tokens */}
-          <div>
-            <label className="mb-2 block text-sm font-medium text-slate-300">
-              Average Input Tokens
-            </label>
-            <input
-              type="number"
-              min="0"
-              placeholder="e.g. 1000"
-              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none focus:border-cyan-400"
-            />
-          </div>
+            {/* Monthly requests */}
+            <div>
+              <label className="mb-2 block text-sm font-medium text-slate-300">
+                Monthly Requests
+              </label>
 
-          {/* Output tokens */}
-          <div>
-            <label className="mb-2 block text-sm font-medium text-slate-300">
-              Average Output Tokens
-            </label>
-            <input
-              type="number"
-              min="0"
-              placeholder="e.g. 500"
-              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none focus:border-cyan-400"
-            />
+              <input
+                type="number"
+                min="1"
+                value={workload.monthlyRequests}
+                onChange={(e) =>
+                  updateWorkload(workload.id, "monthlyRequests", e.target.value)
+                }
+                placeholder="e.g. 100000"
+                className={inputClass}
+              />
+            </div>
+
+            {/* Input tokens */}
+            <div>
+              <label className="mb-2 block text-sm font-medium text-slate-300">
+                Average Input Tokens
+              </label>
+
+              <input
+                type="number"
+                min="0"
+                value={workload.inputTokens}
+                onChange={(e) =>
+                  updateWorkload(workload.id, "inputTokens", e.target.value)
+                }
+                placeholder="e.g. 1000"
+                className={inputClass}
+              />
+            </div>
+
+            {/* Output tokens */}
+            <div>
+              <label className="mb-2 block text-sm font-medium text-slate-300">
+                Average Output Tokens
+              </label>
+
+              <input
+                type="number"
+                min="0"
+                value={workload.outputTokens}
+                onChange={(e) =>
+                  updateWorkload(workload.id, "outputTokens", e.target.value)
+                }
+                placeholder="e.g. 500"
+                className={inputClass}
+              />
+            </div>
+
+            {/* Task type */}
+            <div>
+              <label className="mb-2 block text-sm font-medium text-slate-300">
+                Task Type
+              </label>
+
+              <select
+                value={workload.taskType}
+                onChange={(e) =>
+                  updateWorkload(workload.id, "taskType", e.target.value)
+                }
+                className={inputClass}
+              >
+                <option value="">Select task type</option>
+                <option value="chat">Chat</option>
+                <option value="classification">
+                  Classification / Extraction
+                </option>
+                <option value="summarisation">Summarisation</option>
+                <option value="code">Code Generation</option>
+                <option value="rag">RAG / Q&A</option>
+                <option value="agentic">Agentic / Multi-step</option>
+              </select>
+            </div>
+
+            {/* Quality */}
+            <div>
+              <label className="mb-2 block text-sm font-medium text-slate-300">
+                Quality Requirement
+              </label>
+
+              <select
+                value={workload.quality}
+                onChange={(e) =>
+                  updateWorkload(workload.id, "quality", e.target.value)
+                }
+                className={inputClass}
+              >
+                <option value="">Select quality level</option>
+                <option value="frontier">Frontier quality</option>
+                <option value="good-enough">Good enough</option>
+                <option value="cheapest">Cheapest that works</option>
+              </select>
+            </div>
+
+            {/* Caching */}
+            <div>
+              <label className="mb-2 block text-sm font-medium text-slate-300">
+                Repeated-Prefix Share (%)
+              </label>
+
+              <input
+                type="number"
+                min="0"
+                max="100"
+                value={workload.cachedShare}
+                onChange={(e) =>
+                  updateWorkload(workload.id, "cachedShare", e.target.value)
+                }
+                className={inputClass}
+              />
+
+              <p className="mt-2 text-xs text-slate-500">
+                Percentage of input tokens that repeat across requests.
+              </p>
+            </div>
+
+            {/* Batch processing */}
+            <div>
+              <label className="mb-2 block text-sm font-medium text-slate-300">
+                Requests That Can Wait 24 Hours (%)
+              </label>
+
+              <input
+                type="number"
+                min="0"
+                max="100"
+                value={workload.batchShare}
+                onChange={(e) =>
+                  updateWorkload(workload.id, "batchShare", e.target.value)
+                }
+                className={inputClass}
+              />
+
+              <p className="mt-2 text-xs text-slate-500">
+                Percentage of requests that can be processed later.
+              </p>
+            </div>
           </div>
         </div>
+      ))}
+
+      <button
+        type="button"
+        onClick={() => {
+          setWorkloads((current) => [...current, createWorkload()]);
+          setError("");
+          setIsValid(false);
+        }}
+        className="rounded-lg border border-cyan-500 px-5 py-3 font-semibold text-cyan-400 transition hover:bg-cyan-500/10"
+      >
+        + Add another workload
+      </button>
+
+      {/* Validation */}
+      <div className="mt-8">
+        <button
+          type="button"
+          onClick={handleContinue}
+          className="rounded-lg bg-cyan-500 px-6 py-3 font-semibold text-slate-950 transition hover:bg-cyan-400"
+        >
+          Continue
+        </button>
+
+        {error && <p className="mt-4 text-sm text-red-400">{error}</p>}
+
+        {isValid && (
+          <p className="mt-4 text-sm text-green-400">
+            All workloads are valid! Ready for cost analysis.
+          </p>
+        )}
       </div>
     </section>
   );
