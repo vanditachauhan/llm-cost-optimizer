@@ -21,3 +21,11 @@
 **Learned:** Practised managing multiple form entries with React state, handling input validation, and saving data in local storage.
 **Stuck on:** Had some difficulty with provider and model dropdown behavior, but resolved it.
 **Tomorrow:** Start building the deterministic LLM cost calculation engine.
+
+## Day 4 — 2026-12-19
+
+**Hours worked:3 [Enter your actual hours]
+**Shipped today:** Created the initial optimization engine and connected model recommendations and estimated savings to the workload results.
+**Learned:** Practised TypeScript modules, cost calculations, and connecting optimization logic to React components.
+**Stuck on:** Quality-aware model recommendations and batch savings still need improvement.
+**Tomorrow:\*\* Improve optimization logic, add tests, and continue assignment requirements.

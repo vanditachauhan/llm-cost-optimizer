@@ -1,6 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import {
+  getModelPricing,
+  calculateWorkloadCost,
+  calculateTotalCost,
+  formatCurrency,
+} from "../lib/costEngine";
+import { optimizeWorkload } from "../lib/optimizer";
 
 type Workload = {
   id: number;
@@ -15,8 +22,8 @@ type Workload = {
   batchShare: string;
 };
 
-const createWorkload = (): Workload => ({
-  id: Date.now() + Math.random(),
+const createWorkload = (id: number): Workload => ({
+  id,
   provider: "",
   model: "",
   monthlyRequests: "",
@@ -38,7 +45,7 @@ const models = {
 };
 
 export default function WorkloadForm() {
-  const [workloads, setWorkloads] = useState<Workload[]>([createWorkload()]);
+  const [workloads, setWorkloads] = useState<Workload[]>([createWorkload(1)]);
   const [isLoaded, setIsLoaded] = useState(false);
   const [error, setError] = useState("");
   const [isValid, setIsValid] = useState(false);
@@ -56,7 +63,7 @@ export default function WorkloadForm() {
             setWorkloads(parsedData);
           }
         } else if (parsedData && typeof parsedData === "object") {
-          setWorkloads([{ ...createWorkload(), ...parsedData }]);
+          setWorkloads([{ ...createWorkload(1), ...parsedData }]);
         }
       }
     } catch {
@@ -120,6 +127,8 @@ export default function WorkloadForm() {
       }
 
       if (
+        item.cachedShare === "" ||
+        item.batchShare === "" ||
         !Number.isFinite(Number(item.cachedShare)) ||
         !Number.isFinite(Number(item.batchShare)) ||
         Number(item.cachedShare) < 0 ||
@@ -136,6 +145,35 @@ export default function WorkloadForm() {
     setError("");
     setIsValid(true);
   };
+
+  // Calculate current and optimized workload costs
+  const costResults = isValid
+    ? workloads.flatMap((workload) => {
+        const pricing = getModelPricing(workload.provider, workload.model);
+
+        if (!pricing) return [];
+
+        const currentCost = calculateWorkloadCost(workload, pricing);
+        const optimization = optimizeWorkload(workload, workload.quality);
+
+        return [
+          {
+            ...currentCost,
+            model: workload.model,
+            optimization,
+          },
+        ];
+      })
+    : [];
+
+  const totalMonthlyCost = calculateTotalCost(costResults);
+
+  const totalOptimizedCost = costResults.reduce(
+    (total, result) => total + result.optimization.optimizedMonthlyCost,
+    0,
+  );
+
+  const totalSavings = totalMonthlyCost - totalOptimizedCost;
 
   const inputClass =
     "w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none focus:border-cyan-400";
@@ -184,7 +222,6 @@ export default function WorkloadForm() {
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2">
-            {/* Provider */}
             <div>
               <label className="mb-2 block text-sm font-medium text-slate-300">
                 AI Provider
@@ -208,7 +245,6 @@ export default function WorkloadForm() {
               </select>
             </div>
 
-            {/* Model */}
             <div>
               <label className="mb-2 block text-sm font-medium text-slate-300">
                 Current Model
@@ -234,7 +270,6 @@ export default function WorkloadForm() {
               </select>
             </div>
 
-            {/* Monthly requests */}
             <div>
               <label className="mb-2 block text-sm font-medium text-slate-300">
                 Monthly Requests
@@ -252,7 +287,6 @@ export default function WorkloadForm() {
               />
             </div>
 
-            {/* Input tokens */}
             <div>
               <label className="mb-2 block text-sm font-medium text-slate-300">
                 Average Input Tokens
@@ -270,7 +304,6 @@ export default function WorkloadForm() {
               />
             </div>
 
-            {/* Output tokens */}
             <div>
               <label className="mb-2 block text-sm font-medium text-slate-300">
                 Average Output Tokens
@@ -288,7 +321,6 @@ export default function WorkloadForm() {
               />
             </div>
 
-            {/* Task type */}
             <div>
               <label className="mb-2 block text-sm font-medium text-slate-300">
                 Task Type
@@ -313,7 +345,6 @@ export default function WorkloadForm() {
               </select>
             </div>
 
-            {/* Quality */}
             <div>
               <label className="mb-2 block text-sm font-medium text-slate-300">
                 Quality Requirement
@@ -333,7 +364,6 @@ export default function WorkloadForm() {
               </select>
             </div>
 
-            {/* Caching */}
             <div>
               <label className="mb-2 block text-sm font-medium text-slate-300">
                 Repeated-Prefix Share (%)
@@ -355,7 +385,6 @@ export default function WorkloadForm() {
               </p>
             </div>
 
-            {/* Batch processing */}
             <div>
               <label className="mb-2 block text-sm font-medium text-slate-300">
                 Requests That Can Wait 24 Hours (%)
@@ -383,7 +412,10 @@ export default function WorkloadForm() {
       <button
         type="button"
         onClick={() => {
-          setWorkloads((current) => [...current, createWorkload()]);
+          setWorkloads((current) => [
+            ...current,
+            createWorkload(Date.now() + Math.random()),
+          ]);
           setError("");
           setIsValid(false);
         }}
@@ -392,7 +424,6 @@ export default function WorkloadForm() {
         + Add another workload
       </button>
 
-      {/* Validation */}
       <div className="mt-8">
         <button
           type="button"
@@ -405,9 +436,72 @@ export default function WorkloadForm() {
         {error && <p className="mt-4 text-sm text-red-400">{error}</p>}
 
         {isValid && (
-          <p className="mt-4 text-sm text-green-400">
-            All workloads are valid! Ready for cost analysis.
-          </p>
+          <div className="mt-6 rounded-2xl border border-cyan-800 bg-slate-900 p-6">
+            <p className="text-sm text-green-400">
+              Workloads validated successfully!
+            </p>
+
+            <h3 className="mt-4 text-lg font-semibold text-white">
+              Current Estimated Monthly Cost
+            </h3>
+
+            <p className="mt-2 text-3xl font-bold text-cyan-400">
+              {formatCurrency(totalMonthlyCost)}
+            </p>
+
+            <div className="mt-5 space-y-4">
+              {costResults.map((result) => (
+                <div
+                  key={result.workloadId}
+                  className="rounded-xl border border-slate-700 p-4"
+                >
+                  <div className="flex justify-between gap-4">
+                    <span className="text-slate-300">{result.model}</span>
+
+                    <span className="font-semibold text-white">
+                      {formatCurrency(result.totalCost)}
+                    </span>
+                  </div>
+
+                  <div className="mt-4 border-t border-slate-700 pt-4">
+                    <p className="text-sm text-cyan-400">Recommended model</p>
+
+                    <p className="mt-1 font-semibold text-white">
+                      {result.optimization.recommendedModel}
+                    </p>
+
+                    <p className="mt-2 text-sm text-slate-400">
+                      Estimated optimized cost:{" "}
+                      {formatCurrency(result.optimization.optimizedMonthlyCost)}
+                    </p>
+
+                    <p className="mt-1 text-sm text-green-400">
+                      Potential monthly savings:{" "}
+                      {formatCurrency(result.optimization.monthlySavings)}
+                    </p>
+
+                    <p className="mt-2 text-xs text-slate-400">
+                      {result.optimization.reason}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-6 border-t border-slate-700 pt-5">
+              <p className="text-sm text-slate-400">
+                Estimated optimized monthly cost
+              </p>
+
+              <p className="mt-1 text-2xl font-bold text-cyan-400">
+                {formatCurrency(totalOptimizedCost)}
+              </p>
+
+              <p className="mt-3 text-sm text-green-400">
+                Potential total monthly savings: {formatCurrency(totalSavings)}
+              </p>
+            </div>
+          </div>
         )}
       </div>
     </section>
