@@ -1,36 +1,127 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LLM Cost Optimizer
+
+A web application that estimates monthly Large Language Model (LLM) API costs and compares configured model prices to identify potential cost-saving opportunities.
+
+## Project Overview
+
+LLM Cost Optimizer helps developers and businesses understand their estimated LLM API spending.
+
+Users can enter workload details, compare configured model prices, and view estimated monthly costs and potential savings.
+
+## Features
+
+- Multiple workload entries.
+- Six configured AI provider options.
+- Model selection based on provider.
+- Monthly request and token input fields.
+- Input validation.
+- Browser Local Storage persistence.
+- Cached input cost calculations.
+- Estimated monthly cost calculation.
+- Initial lower-cost model comparison.
+- Automated cost-engine tests using Vitest.
+
+## Technology Stack
+
+- Next.js 16
+- React 19
+- TypeScript
+- Tailwind CSS
+- Vitest
+- Browser Local Storage
+
+## Screenshots
+
+Add actual screenshots of your working application here before submission.
+
+Suggested screenshots:
+
+1. Landing page.
+2. Workload input form.
+3. Cost calculation and optimization results.
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js
+- npm
+- Git
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/vanditachauhan/llm-cost-optimizer.git
+```
+
+Navigate into the project:
+
+```bash
+cd llm-cost-optimizer
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Available Commands
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command         | Description              |
+| --------------- | ------------------------ |
+| `npm run dev`   | Start development server |
+| `npm run build` | Create production build  |
+| `npm run start` | Start production server  |
+| `npm run lint`  | Run ESLint               |
+| `npm test`      | Run automated tests      |
 
-## Learn More
+## Cost Calculation
 
-To learn more about Next.js, take a look at the following resources:
+The application estimates costs using configured input-token, output-token, and cached-input pricing.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The calculation engine is deterministic and does not require an external LLM API.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Important Limitations
 
-## Deploy on Vercel
+- Pricing is configured in application code and is not refreshed automatically.
+- Model recommendations are based on configured prices, not verified quality benchmarks.
+- Batch pricing is not yet implemented in the calculation engine.
+- Workload data is stored in browser Local Storage.
+- Natural-language AI intake is documented as a planned feature, not implemented.
+- Production database, authentication, and report sharing are not implemented.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+See `PRICING_SOURCES.md`, `MODEL_TIERS.md`, and `ARCHITECTURE.md` for more details.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Project Documentation
+
+- `ARCHITECTURE.md` — Application architecture.
+- `BUILD_LOG.md` — Daily development progress.
+- `MODEL_TIERS.md` — Model comparison assumptions.
+- `PRICING_SOURCES.md` — Pricing references and assumptions.
+- `PROMPTS.md` — Planned AI intake prompt.
+- `TESTS.md` — Automated test documentation.
+- `RETRO.md` — Project retrospective.
+
+## Future Improvements
+
+- Natural-language workload intake.
+- Verified model quality tiers.
+- Provider-specific batch discounts.
+- Live pricing updates.
+- Backend database and shareable reports.
+- Expanded automated and integration tests.
+
+## Author
+
+Developed independently as a web development internship assignment.

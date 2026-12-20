@@ -60,6 +60,7 @@ export default function WorkloadForm() {
 
         if (Array.isArray(parsedData)) {
           if (parsedData.length > 0) {
+            // eslint-disable-next-line react-hooks/set-state-in-effect -- Restore saved workload data after hydration.
             setWorkloads(parsedData);
           }
         } else if (parsedData && typeof parsedData === "object") {

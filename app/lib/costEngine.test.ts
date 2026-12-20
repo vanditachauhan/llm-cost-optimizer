@@ -1,3 +1,4 @@
+import { describe, expect, it } from "vitest";
 import {
   calculateWorkloadCost,
   calculateTotalCost,
@@ -24,9 +25,42 @@ const pricing: ModelPricing = {
   source: "Test pricing",
 };
 
-const result = calculateWorkloadCost(workload, pricing);
+describe("Cost Engine", () => {
+  it("calculates input cost correctly", () => {
+    const result = calculateWorkloadCost(workload, pricing);
+    expect(result.inputCost).toBe(20);
+  });
 
-console.log("Input cost:", result.inputCost);
-console.log("Output cost:", result.outputCost);
-console.log("Total cost:", result.totalCost);
-console.log("Combined cost:", calculateTotalCost([result, result]));
+  it("calculates output cost correctly", () => {
+    const result = calculateWorkloadCost(workload, pricing);
+    expect(result.outputCost).toBe(40);
+  });
+
+  it("calculates total cost correctly", () => {
+    const result = calculateWorkloadCost(workload, pricing);
+    expect(result.totalCost).toBe(60);
+  });
+
+  it("applies cached input pricing without double counting tokens", () => {
+    const cachedPricing: ModelPricing = {
+      ...pricing,
+      cachedInputPerMillion: 0.5,
+    };
+
+    const cachedWorkload = {
+      ...workload,
+      cachedShare: "50",
+    };
+
+    const result = calculateWorkloadCost(cachedWorkload, cachedPricing);
+
+    expect(result.inputCost).toBe(12.5);
+    expect(result.totalCost).toBe(52.5);
+  });
+
+  it("adds multiple workload costs correctly", () => {
+    const result = calculateWorkloadCost(workload, pricing);
+
+    expect(calculateTotalCost([result, result])).toBe(120);
+  });
+});
