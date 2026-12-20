@@ -1,12 +1,12 @@
 # Unit Economics
 
-## Overview
+## 1. Overview
 
-This document explores the potential operating costs and revenue model of LLM Cost Optimizer.
+This document describes the potential revenue model, operating expenses, and financial assumptions for MeterWise, an LLM cost estimation and comparison tool.
 
-The current application is a prototype. The figures and business model below are planning assumptions, not actual financial results.
+The current application is a prototype. It does not have paying customers, production revenue, or measured operating costs. All figures below are illustrative planning assumptions, not actual financial results.
 
-## Potential Revenue Model
+## 2. Potential Revenue Model
 
 A possible future business model is freemium.
 
@@ -15,67 +15,76 @@ A possible future business model is freemium.
 - Basic workload cost estimation.
 - Manual workload entry.
 - Configured model price comparison.
-- Basic monthly cost summary.
+- Basic monthly cost summaries.
 
 ### Paid Plan
 
 - Advanced cost reports.
-- More detailed workload comparisons.
-- Saved reports and history.
+- Saved workload history.
 - Team collaboration.
+- More detailed cost comparisons.
 - More frequent pricing updates.
 
-Pricing would need to be validated through customer research before launch.
+An illustrative paid subscription price could be $10 per month. This price is not validated and would need to be tested through customer research.
 
-## Operating Costs
+## 3. Potential Operating Costs
 
-Potential operating expenses include:
+A production version may require the following expenses:
 
-1. Website hosting.
-2. Database storage.
-3. Domain registration.
-4. Transactional email services.
-5. Monitoring and error tracking.
-6. External LLM API usage, if AI-powered intake is implemented.
+| Expense             | Purpose                                     |
+| ------------------- | ------------------------------------------- |
+| Hosting             | Running the application                     |
+| Database            | Storing user accounts and reports           |
+| Domain              | Public website address                      |
+| Transactional email | Sending account and report emails           |
+| Monitoring          | Tracking errors and application performance |
+| LLM API usage       | Optional natural-language workload intake   |
 
 The current prototype uses browser Local Storage and deterministic calculations. It does not currently require paid LLM API calls or a production database.
 
-## Cost Control
+## 4. Illustrative Revenue Scenario
 
-Potential cost-control measures include:
+Assume a future paid plan costs $10 per month.
 
-- Using deterministic calculations wherever possible.
-- Caching pricing information.
-- Limiting unnecessary external API calls.
-- Applying request limits to future backend endpoints.
-- Monitoring infrastructure and API expenses.
+| Paying customers | Monthly revenue | Annual revenue |
+| ---------------: | --------------: | -------------: |
+|               10 |            $100 |         $1,200 |
+|               50 |            $500 |         $6,000 |
+|              100 |          $1,000 |        $12,000 |
 
-## Illustrative Example
+These examples represent gross subscription revenue before payment processing, hosting, taxes, support, and other expenses. They are not revenue forecasts.
 
-Suppose a future paid plan costs $10 per month.
+## 5. Cost Control Strategy
 
-If a customer uses that plan, monthly revenue is $10 before payment processing fees, hosting, support, taxes, and other expenses.
+MeterWise could control operating expenses through:
 
-This is an example for planning, not an actual customer price or revenue figure.
+- Using deterministic calculations instead of unnecessary LLM calls.
+- Caching model pricing data.
+- Limiting external API requests.
+- Applying rate limits to future backend endpoints.
+- Monitoring hosting and database usage.
+- Setting daily spending limits for any future AI-powered functionality.
 
-## Important Business Metrics
+These measures could help maintain predictable operating costs as usage increases.
 
-The following metrics would help evaluate the business:
+## 6. Important Business Metrics
 
-- Monthly recurring revenue.
-- Customer acquisition cost.
-- Customer lifetime value.
-- Monthly churn rate.
+The following metrics should be tracked after launch:
+
+- Monthly recurring revenue (MRR).
+- Customer acquisition cost (CAC).
+- Customer lifetime value (LTV).
+- Monthly customer churn.
 - Gross margin.
-- Hosting and infrastructure cost per user.
-- Conversion from free to paid plans.
+- Infrastructure cost per active user.
+- Free-to-paid conversion rate.
 
-## Risks
+No production analytics or actual customer financial metrics are currently available.
 
-The product must provide trustworthy estimates. Incorrect model pricing or unsuitable recommendations could reduce customer confidence.
+## 7. Risks and Future Validation
 
-Infrastructure costs may also increase as usage grows.
+The main business risk is whether developers and businesses are willing to pay for an independent LLM cost comparison tool. Free alternatives and changing provider pricing may affect demand.
 
-## Future Improvements
+Before introducing paid plans, MeterWise should conduct genuine customer interviews, validate willingness to pay, measure real infrastructure expenses, and test whether users find its cost estimates useful.
 
-Before launching a paid service, the business should validate customer willingness to pay, measure real infrastructure costs, interview potential users, and establish a reliable pricing-update process.
+The objective is to build a financially sustainable product without making unsupported savings or quality guarantees.

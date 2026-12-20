@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   calculateWorkloadCost,
   calculateTotalCost,
+  formatCurrency,
   type WorkloadInput,
   type ModelPricing,
 } from "./costEngine";
@@ -60,7 +61,32 @@ describe("Cost Engine", () => {
 
   it("adds multiple workload costs correctly", () => {
     const result = calculateWorkloadCost(workload, pricing);
-
     expect(calculateTotalCost([result, result])).toBe(120);
+  });
+
+  it("rejects zero monthly requests", () => {
+    const invalidWorkload = {
+      ...workload,
+      monthlyRequests: "0",
+    };
+
+    expect(() => calculateWorkloadCost(invalidWorkload, pricing)).toThrow(
+      "Invalid workload values.",
+    );
+  });
+
+  it("rejects cached share above 100 percent", () => {
+    const invalidWorkload = {
+      ...workload,
+      cachedShare: "120",
+    };
+
+    expect(() => calculateWorkloadCost(invalidWorkload, pricing)).toThrow(
+      "Invalid workload values.",
+    );
+  });
+
+  it("formats currency correctly", () => {
+    expect(formatCurrency(60)).toBe("$60.00");
   });
 });
