@@ -32,13 +32,17 @@ Users can enter workload details, compare configured model prices, and view esti
 
 ## Screenshots
 
-Add actual screenshots of your working application here before submission.
+### 1. Landing Page
 
-Suggested screenshots:
+![MeterWise Landing Page](public/screenshots/landing-page.png)
 
-1. Landing page.
-2. Workload input form.
-3. Cost calculation and optimization results.
+### 2. Workload Form
+
+![MeterWise Workload Form](public/screenshots/workload-form.png)
+
+### 3. Cost Results
+
+![MeterWise Cost Results](public/screenshots/cost-results.png)
 
 ## Getting Started
 

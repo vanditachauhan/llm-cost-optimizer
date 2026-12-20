@@ -25,7 +25,9 @@ export default function Home() {
 
         <h2 className="max-w-4xl text-4xl font-bold leading-tight tracking-tight sm:text-6xl">
           Reduce Your LLM Costs.
-          <span className="block text-cyan-400">Keep the Quality.</span>
+          <span className="block text-cyan-400">
+            Make Smarter AI Model Choices.
+          </span>
         </h2>
 
         <p className="mt-7 max-w-2xl text-lg leading-8 text-slate-400">
