@@ -2,9 +2,9 @@
 
 ## Hero Section
 
-### Stop Guessing Your LLM API Costs.
+### Make Smarter AI Model Choices.
 
-Understand your monthly AI spending and discover potential savings by comparing configured LLM model prices.
+Understand your monthly LLM API spending, compare configured model prices, and explore potential cost savings.
 
 **CTA:** Calculate Your LLM Costs
 
@@ -16,28 +16,33 @@ Understand your monthly AI spending and discover potential savings by comparing 
 - Multiple workloads make cost tracking difficult.
 - Choosing a cheaper model requires careful comparison.
 - Manual cost calculations take time.
+- Caching and batch pricing can make cost estimates more complex.
 
 ## Solution Section
 
 ### Understand Your LLM Spending in One Place
 
-LLM Cost Optimizer lets you enter workload details and estimate monthly API costs.
+MeterWise helps you enter workload details and estimate monthly LLM API costs.
 
-Compare configured model prices and explore potentially cheaper alternatives.
+Compare configured model prices and explore potentially cheaper alternatives using workload-based cost estimates.
 
 ## Features
 
 ### Multiple Workloads
 
-Enter information for multiple AI workloads.
+Enter and compare information for multiple AI workloads.
 
 ### Cost Estimation
 
 Estimate input-token, output-token, and cached-input costs.
 
+### Batch Cost Estimation
+
+Estimate potential savings from configured batch-processing discounts.
+
 ### Model Price Comparison
 
-Compare configured model prices to identify lower-cost candidates.
+Compare configured model prices across six providers to identify lower-cost candidates.
 
 ### Saved Workload Data
 
@@ -53,4 +58,6 @@ Enter your workload details and explore your estimated monthly spending.
 
 ## Disclaimer
 
-Cost estimates use configured pricing references and may differ from actual provider invoices. Model recommendations are price comparisons and do not guarantee equivalent quality.
+Cost estimates use configured pricing references and may differ from actual provider invoices. Pricing may change over time. Model recommendations are price comparisons and do not guarantee equivalent quality or performance.
+
+MeterWise is currently a prototype and does not provide live pricing updates or verified quality-equivalent model recommendations.
