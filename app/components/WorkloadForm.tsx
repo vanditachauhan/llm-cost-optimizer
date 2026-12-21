@@ -155,7 +155,11 @@ export default function WorkloadForm() {
         if (!pricing) return [];
 
         const currentCost = calculateWorkloadCost(workload, pricing);
-        const optimization = optimizeWorkload(workload, workload.quality);
+        const optimization = optimizeWorkload(
+          workload,
+          workload.quality,
+          workload.taskType,
+        );
 
         return [
           {

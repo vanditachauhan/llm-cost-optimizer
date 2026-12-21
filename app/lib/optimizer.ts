@@ -14,6 +14,7 @@ export type OptimizationResult = {
   monthlySavings: number;
   annualSavings: number;
   savingsPercentage: number;
+  taskType: string;
   reason: string;
   alternatives: {
     provider: string;
@@ -25,6 +26,7 @@ export type OptimizationResult = {
 export function optimizeWorkload(
   workload: WorkloadInput,
   quality: string,
+  taskType: string,
 ): OptimizationResult {
   const currentPricing = MODEL_PRICING.find(
     (item) =>
@@ -37,7 +39,7 @@ export function optimizeWorkload(
 
   const currentResult = calculateWorkloadCost(workload, currentPricing);
 
-  // Frontier quality: do not suggest an unverified downgrade.
+  // Keep the current model when frontier quality is required.
   const candidates = quality === "frontier" ? [currentPricing] : MODEL_PRICING;
 
   const alternatives = candidates
@@ -67,14 +69,11 @@ export function optimizeWorkload(
   let reason = "";
 
   if (quality === "frontier") {
-    reason =
-      "Your frontier quality requirement is preserved. No unverified model downgrade is recommended.";
+    reason = `For ${taskType}, your current model is retained because no task-specific benchmark evidence is configured to justify a downgrade.`;
   } else if (monthlySavings > 0) {
-    reason =
-      "This is the lowest-cost candidate in the configured pricing catalogue. Validate its quality with your own workload before switching.";
+    reason = `This is the lowest-cost candidate in the configured catalogue for your ${taskType} workload. Quality has not been benchmark-verified; test it before switching.`;
   } else {
-    reason =
-      "Your current model is already the lowest-cost candidate in the configured catalogue.";
+    reason = `Your current model is already the lowest-cost candidate in the configured catalogue for your ${taskType} workload. Quality has not been independently benchmark-verified.`;
   }
 
   return {
@@ -86,6 +85,7 @@ export function optimizeWorkload(
     monthlySavings,
     annualSavings: monthlySavings * 12,
     savingsPercentage,
+    taskType,
     reason,
     alternatives,
   };

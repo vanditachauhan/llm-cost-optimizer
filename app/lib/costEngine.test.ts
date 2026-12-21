@@ -89,4 +89,63 @@ describe("Cost Engine", () => {
   it("formats currency correctly", () => {
     expect(formatCurrency(60)).toBe("$60.00");
   });
+
+  it("applies batch discounts to eligible input and output tokens", () => {
+    const batchPricing: ModelPricing = {
+      ...pricing,
+      batchDiscountPercent: 50,
+    };
+
+    const batchWorkload = {
+      ...workload,
+      batchShare: "50",
+    };
+
+    const result = calculateWorkloadCost(batchWorkload, batchPricing);
+
+    expect(result.totalCost).toBe(45);
+    expect(result.batchSavings).toBe(15);
+  });
+
+  it("does not apply batch discounts to unsupported models", () => {
+    const result = calculateWorkloadCost(
+      { ...workload, batchShare: "50" },
+      pricing,
+    );
+
+    expect(result.totalCost).toBe(60);
+    expect(result.batchSavings).toBe(0);
+  });
+
+  it("does not stack cache and batch discounts on the same tokens", () => {
+    const combinedPricing: ModelPricing = {
+      ...pricing,
+      cachedInputPerMillion: 0.5,
+      batchDiscountPercent: 50,
+    };
+
+    const combinedWorkload = {
+      ...workload,
+      cachedShare: "50",
+      batchShare: "50",
+    };
+
+    const result = calculateWorkloadCost(combinedWorkload, combinedPricing);
+
+    expect(result.inputCost).toBe(11.25);
+    expect(result.outputCost).toBe(30);
+    expect(result.totalCost).toBe(41.25);
+    expect(result.batchSavings).toBe(15);
+  });
+
+  it("rejects batch share above 100 percent", () => {
+    const invalidWorkload = {
+      ...workload,
+      batchShare: "120",
+    };
+
+    expect(() => calculateWorkloadCost(invalidWorkload, pricing)).toThrow(
+      "Invalid workload values.",
+    );
+  });
 });
