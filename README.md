@@ -8,6 +8,10 @@ LLM Cost Optimizer helps developers and businesses understand their estimated LL
 
 Users can enter workload details, compare configured model prices, and view estimated monthly costs and potential savings.
 
+## Live Demo
+
+Try MeterWise here: https://llm-cost-optimizer-one-rosy.vercel.app/
+
 ## Features
 
 - Multiple workload entries.
