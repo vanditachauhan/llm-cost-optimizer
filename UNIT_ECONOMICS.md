@@ -54,7 +54,20 @@ Assume a future paid plan costs $10 per month.
 
 These examples represent gross subscription revenue before payment processing, hosting, taxes, support, and other expenses. They are not revenue forecasts.
 
-## 5. Cost Control Strategy
+## 5. Illustrative Gross Margin
+
+Gross margin measures the revenue remaining after direct service delivery costs.
+
+For example, assume:
+
+- Monthly subscription revenue: $1,000.
+- Illustrative direct hosting and service costs: $200.
+- Remaining gross profit: $800.
+- Illustrative gross margin: 80%.
+
+This is a hypothetical example, not a measured margin or operating result. Actual margins would depend on hosting, database usage, support, payment processing, and optional AI API expenses.
+
+## 6. Cost Control Strategy
 
 MeterWise could control operating expenses through:
 
@@ -67,7 +80,7 @@ MeterWise could control operating expenses through:
 
 These measures could help maintain predictable operating costs as usage increases.
 
-## 6. Important Business Metrics
+## 7. Important Business Metrics
 
 The following metrics should be tracked after launch:
 
@@ -81,10 +94,16 @@ The following metrics should be tracked after launch:
 
 No production analytics or actual customer financial metrics are currently available.
 
-## 7. Risks and Future Validation
+## 8. Risks and Future Validation
 
 The main business risk is whether developers and businesses are willing to pay for an independent LLM cost comparison tool. Free alternatives and changing provider pricing may affect demand.
 
-Before introducing paid plans, MeterWise should conduct genuine customer interviews, validate willingness to pay, measure real infrastructure expenses, and test whether users find its cost estimates useful.
+Before introducing paid plans, MeterWise should:
+
+1. Conduct genuine customer interviews.
+2. Validate willingness to pay.
+3. Measure real infrastructure expenses.
+4. Test whether users find its cost estimates useful.
+5. Evaluate whether the product provides enough recurring value.
 
 The objective is to build a financially sustainable product without making unsupported savings or quality guarantees.
