@@ -1,37 +1,44 @@
 # Customer Conversations
 
-## Research Status
+## Research Status — 21 December 2026
 
-Three genuine customer conversations with LLM API-paying users have not yet been completed.
+Three qualifying conversations with people who pay for or manage LLM APIs have not yet been completed.
 
-No customer names, roles, spending figures, or direct quotations are invented or presented as actual research.
+### Outreach completed
+
+Three LinkedIn connections were contacted to identify potential interview participants:
+
+1. Business Development Executive — asked whether they use or manage paid LLM APIs. They replied that they do not, but expressed interest in learning about MeterWise.
+2. Java Backend Developer with 3+ years of experience — contacted; response pending.
+3. AI Specialist and founder of a creative studio — contacted; response pending.
+
+The first response is not counted as a qualifying customer interview because the person said they do not use or manage paid LLM APIs.
 
 ## Interview Requirements
 
-The planned research will involve three people who personally use or manage paid LLM API accounts.
-
-For each conversation, the following information will be recorded:
+For each qualifying conversation, record:
 
 - Participant name or initials, with permission.
-- Job role.
-- Business or project stage.
+- Job role and business stage.
 - Approximate monthly LLM API spending.
-- Providers and models currently used.
-- Three or more direct quotations.
-- Main problems experienced with LLM costs.
+- Providers and models used.
+- At least three direct quotations.
+- Main problems with LLM costs.
 - Unexpected findings.
-- Product changes suggested by the conversation.
+- Product changes suggested.
 
 ## Planned Research Questions
 
 1. Which LLM API providers do you currently use?
-2. Approximately how much do you spend on LLM APIs each month?
-3. How do you currently track your API expenses?
+2. Approximately how much do you spend monthly?
+3. How do you track API expenses?
 4. Have you tried switching models to reduce costs?
 5. What makes choosing a cheaper model difficult?
-6. Would a workload-based cost comparison tool be useful?
-7. What features would make you trust an optimization recommendation?
+6. Would workload-based cost comparison be useful?
+7. What would make you trust an optimization recommendation?
 
 ## Research Integrity
 
-Actual interview notes and direct quotations will only be added after conversations take place and participants agree to their information being recorded.
+No interviews, customer quotations, spending figures, or findings have been fabricated.
+
+Only actual conversations with qualifying participants will be presented as customer research.
