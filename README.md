@@ -107,6 +107,18 @@ The calculation engine is deterministic and does not require an external LLM API
 
 See `PRICING_SOURCES.md`, `MODEL_TIERS.md`, and `ARCHITECTURE.md` for more details.
 
+## Technical Trade-offs
+
+1. **Local Storage vs Database:** Local Storage keeps the prototype simple and avoids backend costs, but data is limited to the user's browser.
+
+2. **Deterministic Calculations vs LLM API:** A deterministic cost engine provides predictable calculations without API expenses, but does not support natural-language workload input yet.
+
+3. **Configured Pricing vs Live Pricing:** Configured pricing makes cost calculations straightforward, but prices may become outdated and need regular verification.
+
+4. **Client-side vs Server-side Processing:** Client-side processing reduces backend complexity, but does not provide centralized data storage or server-side controls.
+
+5. **Price-based Recommendations vs Quality Benchmarks:** Price-based comparisons are easier to implement, but cheaper models are not guaranteed to provide equivalent output quality.
+
 ## Project Documentation
 
 - `ARCHITECTURE.md` — Application architecture.
