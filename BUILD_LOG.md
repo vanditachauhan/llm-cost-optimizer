@@ -37,3 +37,11 @@
 **Learned:** Practised writing unit tests for invalid inputs, cached token calculations, and currency formatting.  
 **Stuck on:** LLM intake validation, batch pricing, and several advanced assignment requirements remain incomplete.  
 **Tomorrow:** Complete final project review, update documentation, run final checks, and prepare the submission.
+
+## Day 6 — 2026-12-21
+
+**Hours worked:** 3  
+**Shipped today:** Improved the model optimization logic, implemented batch discount calculations, and added four cost-engine tests. Reached 16 passing automated tests. Verified TypeScript, ESLint, production build, and GitHub Actions successfully. Committed and pushed all changes to GitHub.  
+**Learned:** Practised implementing batch cost calculations, handling cache and batch discounts without double-counting, and testing optimization logic.  
+**Stuck on:** Advanced assignment requirements, including LLM-based intake, additional model tiers, email capture, and shareable reports, remain incomplete.  
+**Tomorrow:** Continue improving the project and address remaining requirements.
