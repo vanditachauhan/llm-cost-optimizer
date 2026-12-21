@@ -4,9 +4,11 @@
 
 The project uses Vitest for automated unit testing.
 
-## Cost Engine Test Coverage
+## Test Coverage
 
-The current automated test suite includes 8 tests:
+The current automated test suite includes 16 tests across two test files.
+
+### Cost Engine Tests (12)
 
 1. Input token cost calculation.
 2. Output token cost calculation.
@@ -16,6 +18,17 @@ The current automated test suite includes 8 tests:
 6. Rejection of zero monthly requests.
 7. Rejection of cached share above 100%.
 8. Currency formatting.
+9. Application of batch discounts to eligible input and output tokens.
+10. No batch discount for models without configured batch pricing.
+11. Prevention of stacking cache and batch discounts on the same tokens.
+12. Rejection of batch share above 100%.
+
+### Optimizer Tests (4)
+
+1. Frontier quality preference keeps the current model.
+2. Good-enough quality preference identifies a lower-cost candidate.
+3. Cheapest quality preference identifies the cheapest candidate.
+4. Optimization savings are non-negative.
 
 ## Running Tests
 
@@ -27,24 +40,30 @@ npm test
 
 ## Current Test Results
 
-Latest local test run:
+Latest successful local test run:
 
-- Test files: 1 passed
-- Tests: 8 passed
-- Cost engine tests: 8 passed
+- Test files: 2 passed.
+- Tests: 16 passed.
+- Cost engine tests: 12 passed.
+- Optimizer tests: 4 passed.
 
-ESLint also completed successfully after the test updates.
+Additional technical checks:
+
+- TypeScript: passed using `npx tsc --noEmit`.
+- ESLint: passed using `npm run lint`.
+- Production build: passed using `npm run build`.
+- GitHub Actions CI workflow: successful.
 
 ## Testing Limitations
 
-The current automated suite focuses on deterministic cost calculations and basic input validation.
+The current automated suite focuses on deterministic cost calculations, batch and cached pricing behavior, basic input validation, and optimizer behavior.
 
 The project does not yet include:
 
 - Automated LLM intake and JSON schema validation tests.
-- Model recommendation quality or benchmark tests.
-- Batch pricing calculation tests.
+- Task-specific model quality or benchmark tests.
 - End-to-end browser tests.
 - Production API or database integration tests.
+- Independent verification of real provider pricing calculations.
 
-These areas require additional implementation and testing.
+These areas require additional implementation and testing before the application can be considered production-ready.
